@@ -1,4 +1,5 @@
-package refind;
+package refind.founditems;
+import java.io.Serializable;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -7,11 +8,13 @@ package refind;
 
 /**
  *
- * @author asus
+ * @author Adhithyan Oddat Shijan
  */
+public class FoundItem implements Serializable {
 
-
-public class FoundItem {
+    private static final long serialVersionUID = 1L;
+    
+    
     // Attributes
     private String itemId;
     private String itemName;

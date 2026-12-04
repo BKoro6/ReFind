@@ -4,9 +4,11 @@
  */
 package refind;
 
+import refind.founditems.FoundItemGUI;
+
 /**
  *
- * @author asus
+ * * @author Adhithyan Oddat Shijan
  */
 public class MainMenuGUI extends javax.swing.JFrame {
     

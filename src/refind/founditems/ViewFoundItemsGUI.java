@@ -2,11 +2,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package refind;
-
+package refind.founditems;
+import javax.swing.table.DefaultTableModel;
+import java.util.ArrayList;
 /**
  *
- * @author asus
+ * @author Adhithyan Oddat Shijan
  */
 public class ViewFoundItemsGUI extends javax.swing.JFrame {
     
@@ -16,9 +17,30 @@ public class ViewFoundItemsGUI extends javax.swing.JFrame {
      * Creates new form ViewFoundItemsGUI
      */
     public ViewFoundItemsGUI() {
-        initComponents();
-    }
+    initComponents();
+    loadFoundItems();
+}
 
+// Display all found items in the table
+private void loadFoundItems() {
+
+    DefaultTableModel model =
+            (DefaultTableModel) tblFoundItem.getModel();
+
+    // Remove existing rows
+    model.setRowCount(0);
+
+    // Retrieve and display found items
+    for (FoundItem item : FoundItemGUI.getManager().displayItems()) {
+
+        model.addRow(new Object[]{
+            item.getItemId(),
+            item.getItemName(),
+            item.getCategory(),
+            item.getLocationFound()
+        });
+    }
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -42,7 +64,7 @@ public class ViewFoundItemsGUI extends javax.swing.JFrame {
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblTitle.setText("View Found Items");
 
-        lblSearchItemId.setText("Search by Item ID");
+        lblSearchItemId.setText("Search by Item ID or Name");
 
         btnSearch.setText("Search");
         btnSearch.addActionListener(new java.awt.event.ActionListener() {
@@ -72,6 +94,11 @@ public class ViewFoundItemsGUI extends javax.swing.JFrame {
         });
 
         btnRefresh.setText("Refresh");
+        btnRefresh.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRefreshActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -91,12 +118,12 @@ public class ViewFoundItemsGUI extends javax.swing.JFrame {
                         .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                             .addGap(26, 26, 26)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(lblSearchItemId, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGroup(layout.createSequentialGroup()
                                     .addComponent(txtSearchItemId, javax.swing.GroupLayout.PREFERRED_SIZE, 509, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                     .addComponent(btnSearch))
-                                .addComponent(jScrollPane1)))))
+                                .addComponent(jScrollPane1)
+                                .addComponent(lblSearchItemId, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addContainerGap(81, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -123,7 +150,46 @@ public class ViewFoundItemsGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
-        // TODO add your handling code here:
+        
+
+    // Read the search keyword
+    String keyword = txtSearchItemId.getText().trim();
+
+    // Validate the search field
+    if (keyword.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Please enter an Item ID or Item Name.");
+        return;
+    }
+
+    // Search for matching items
+    ArrayList<FoundItem> results =
+            FoundItemGUI.getManager().searchItems(keyword);
+
+    // Access the table model
+    DefaultTableModel model =
+            (DefaultTableModel) tblFoundItem.getModel();
+
+    // Clear existing rows
+    model.setRowCount(0);
+
+    // Check whether matching items exist
+    if (results.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "No matching items found.");
+        return;
+    }
+
+    // Display all matching items
+    for (FoundItem item : results) {
+        model.addRow(new Object[]{
+            item.getItemId(),
+            item.getItemName(),
+            item.getCategory(),
+            item.getLocationFound()
+        });
+    }
+
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
@@ -132,6 +198,11 @@ public class ViewFoundItemsGUI extends javax.swing.JFrame {
         form.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
+    txtSearchItemId.setText("");
+    loadFoundItems();    
+    }//GEN-LAST:event_btnRefreshActionPerformed
 
     /**
      * @param args the command line arguments
