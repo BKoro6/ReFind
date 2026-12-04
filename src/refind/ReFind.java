@@ -6,7 +6,7 @@ package refind;
 
 /**
  *
- * @author asus
+ * @author Adhithyan Oddat Shijan
  */
 public class ReFind {
 
