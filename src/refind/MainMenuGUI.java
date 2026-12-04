@@ -4,6 +4,8 @@
  */
 package refind;
 
+import refind.founditems.FoundItemGUI;
+
 /**
  *
  * @author asus
